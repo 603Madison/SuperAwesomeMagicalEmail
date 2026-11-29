@@ -8,15 +8,19 @@ plugins {
 
 android {
     namespace = "com.email.app"
-    compileSdk = 37
-
+    // Compose 1.13 (BOM 2026.11) needs API 37.1 or later.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
         applicationId = "app.superawesomemagical.email"
         minSdk = 28
         targetSdk = 36
         // The whole project's version: the server, its container image and the desktop app use it too.
-        versionCode = 4
-        versionName = "0.2.2"
+        versionCode = 5
+        versionName = "0.2.3"
     }
 
     // Release builds are signed with the permanent key when it's there (see CLAUDE.md).
